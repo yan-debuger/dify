@@ -111,6 +111,8 @@
   "feedback.subtitle": "Veuillez nous dire ce qui n'a pas fonctionné avec cette réponse.",
   "feedback.title": "Fournir des retours",
   "fileUploader.fileExtensionNotSupport": "Extension de fichier non prise en charge",
+  "fileUploader.limitsLoadError": "Impossible de charger les limites de téléversement.",
+  "fileUploader.limitsLoading": "Chargement des limites de téléversement. Veuillez patienter.",
   "fileUploader.pasteFileLink": "Coller le lien du fichier",
   "fileUploader.pasteFileLinkInputPlaceholder": "Entrez l’URL...",
   "fileUploader.pasteFileLinkInvalid": "Lien de fichier non valide",

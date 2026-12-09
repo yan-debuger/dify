@@ -111,6 +111,8 @@
   "feedback.subtitle": "이 응답에서 무엇이 잘못되었는지 말씀해 주세요.",
   "feedback.title": "피드백 제공하기",
   "fileUploader.fileExtensionNotSupport": "지원되지 않는 파일 확장자",
+  "fileUploader.limitsLoadError": "업로드 제한을 불러오지 못했습니다.",
+  "fileUploader.limitsLoading": "업로드 제한을 불러오는 중입니다. 잠시 기다려 주세요.",
   "fileUploader.pasteFileLink": "파일 링크 붙여넣기",
   "fileUploader.pasteFileLinkInputPlaceholder": "URL 입력...",
   "fileUploader.pasteFileLinkInvalid": "유효하지 않은 파일 링크",

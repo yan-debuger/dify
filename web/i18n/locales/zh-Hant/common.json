@@ -111,6 +111,8 @@
   "feedback.subtitle": "請告訴我們這個回應出了什麼問題",
   "feedback.title": "提供反饋",
   "fileUploader.fileExtensionNotSupport": "不支援檔擴展名",
+  "fileUploader.limitsLoadError": "無法讀取上傳限制。",
+  "fileUploader.limitsLoading": "正在讀取上傳限制，請稍候。",
   "fileUploader.pasteFileLink": "貼上文件連結",
   "fileUploader.pasteFileLinkInputPlaceholder": "輸入網址...",
   "fileUploader.pasteFileLinkInvalid": "無效的文件連結",

@@ -111,6 +111,8 @@
   "feedback.subtitle": "Proszę powiedz nam, co poszło nie tak z tą odpowiedzią.",
   "feedback.title": "Przekaż opinie",
   "fileUploader.fileExtensionNotSupport": "Rozszerzenie pliku nie jest obsługiwane",
+  "fileUploader.limitsLoadError": "Nie udało się pobrać limitów przesyłania plików.",
+  "fileUploader.limitsLoading": "Trwa pobieranie limitów przesyłania plików. Proszę czekać.",
   "fileUploader.pasteFileLink": "Wklej link do pliku",
   "fileUploader.pasteFileLinkInputPlaceholder": "Wpisz adres URL...",
   "fileUploader.pasteFileLinkInvalid": "Nieprawidłowy link do pliku",

@@ -8,6 +8,7 @@ import type {
   AgentPreviewChatRuntimeState,
 } from './chat-conversation'
 import type { AgentChatRuntimeEmptyStateProps, AgentChatRuntimeProps } from './chat-runtime'
+import type { FileUploadConfigIssue } from '@/app/components/base/chat/chat/chat-input-area'
 import type { ChatItem, ChatItemInTree, OnSend } from '@/app/components/base/chat/types'
 import type { FileEntity } from '@/app/components/base/file-uploader/types'
 import type { SpeechToTextTarget } from '@/app/components/base/voice-input/types'
@@ -83,9 +84,15 @@ export function AgentPreviewChatSession({
   const prompt = useAtomValue(agentComposerPromptAtom)
   const currentModel = useAtomValue(agentComposerModelAtom)
   const composerDraft = useAtomValue(agentComposerDraftAtom)
-  const { data: fileUploadConfig, isPending: isFileUploadConfigPending } = useQuery(
+  const {
+    data: fileUploadConfig,
+    isError: fileUploadConfigFailed,
+    refetch: retryFileUploadConfig,
+  } = useQuery(
     consoleQuery.files.upload.get.queryOptions({
       enabled: !!agentSoulConfig?.app_features?.file_upload?.enabled,
+      meta: { errorToast: false },
+      retry: false,
     }),
   )
   const config = useMemo(
@@ -159,6 +166,17 @@ export function AgentPreviewChatSession({
     agentId,
     draftType: speechToTextDraftType ?? draftType ?? 'draft',
   }
+  let fileUploadConfigIssue: FileUploadConfigIssue | undefined
+  if (config.file_upload?.enabled && !fileUploadConfig) {
+    fileUploadConfigIssue = fileUploadConfigFailed
+      ? {
+          status: 'error',
+          onRetry: () => {
+            void retryFileUploadConfig()
+          },
+        }
+      : { status: 'loading' }
+  }
   const chatInputNode = (
     <ChatInputArea
       botName={agentName || 'Agent'}
@@ -169,7 +187,8 @@ export function AgentPreviewChatSession({
       autoFocus={isEmptyChat ? inputAutoFocus : undefined}
       sendButtonLoading={sendButtonLoading}
       showFileUpload={false}
-      visionConfig={isFileUploadConfigPending ? undefined : config.file_upload}
+      visionConfig={config.file_upload}
+      fileUploadConfigIssue={fileUploadConfigIssue}
       speechToTextConfig={config.speech_to_text}
       speechToTextTarget={speechToTextTarget}
       onBeforeSpeechToText={onBeforeSpeechToText}

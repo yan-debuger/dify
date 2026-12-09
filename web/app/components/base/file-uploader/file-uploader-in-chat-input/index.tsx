@@ -1,6 +1,6 @@
 import type { FileUpload } from '@/app/components/base/features/types'
-import { cn } from '@langgenius/dify-ui/cn'
-import { memo, useCallback } from 'react'
+import { IconButton } from '@langgenius/dify-ui/icon-button'
+import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TransferMethod } from '@/types/app'
 import FileFromLinkOrLocal from '../file-from-link-or-local'
@@ -8,35 +8,35 @@ import FileFromLinkOrLocal from '../file-from-link-or-local'
 type FileUploaderInChatInputProps = {
   fileConfig: FileUpload
   readonly?: boolean
+  unavailableDescriptionId?: string
 }
-const FileUploaderInChatInput = ({ fileConfig, readonly }: FileUploaderInChatInputProps) => {
+const FileUploaderInChatInput = ({
+  fileConfig,
+  readonly,
+  unavailableDescriptionId,
+}: FileUploaderInChatInputProps) => {
   const { t } = useTranslation(['common'])
-  const renderTrigger = useCallback(() => {
-    return (
-      <button
-        type="button"
-        aria-label={t(($) => $['fileUploader.uploadFromComputer'], { ns: 'common' })}
-        className={cn(
-          'inline-flex size-8 shrink-0 items-center justify-center rounded-lg p-1.5 text-text-tertiary',
-          'hover:bg-state-base-hover hover:text-text-secondary',
-          'focus-visible:-outline-offset-2',
-          'data-popup-open:bg-state-base-hover',
-          'disabled:cursor-not-allowed disabled:text-text-disabled disabled:hover:bg-transparent disabled:hover:text-text-disabled',
-        )}
-        disabled={readonly}
-      >
-        <span className="i-ri-attachment-line size-5" aria-hidden="true" />
-      </button>
-    )
-  }, [readonly, t])
+  const unavailable = readonly || !!unavailableDescriptionId
+  const trigger = (
+    <IconButton
+      size="lg"
+      aria-label={t(($) => $['fileUploader.uploadFromComputer'], { ns: 'common' })}
+      aria-describedby={unavailableDescriptionId}
+      className="shrink-0 focus-visible:-outline-offset-2 data-popup-open:bg-state-base-hover"
+      disabled={unavailable}
+      focusableWhenDisabled={!!unavailableDescriptionId && !readonly}
+    >
+      <span className="i-ri-attachment-line size-5" aria-hidden="true" />
+    </IconButton>
+  )
 
   return (
     <span className="inline-flex size-8 shrink-0 items-center justify-center">
-      {readonly ? (
-        renderTrigger()
+      {unavailable ? (
+        trigger
       ) : (
         <FileFromLinkOrLocal
-          trigger={renderTrigger()}
+          trigger={trigger}
           fileConfig={fileConfig}
           showFromLocal={fileConfig?.allowed_file_upload_methods?.includes(
             TransferMethod.local_file,

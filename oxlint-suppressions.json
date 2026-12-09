@@ -1244,11 +1244,6 @@
       "count": 2
     }
   },
-  "web/app/components/base/file-uploader/file-uploader-in-chat-input/index.tsx": {
-    "dify/prefer-react-component": {
-      "count": 1
-    }
-  },
   "web/app/components/base/file-uploader/hooks.ts": {
     "react/preserve-manual-memoization": {
       "count": 4

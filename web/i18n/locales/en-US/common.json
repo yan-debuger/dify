@@ -111,6 +111,8 @@
   "feedback.subtitle": "Please tell us what went wrong with this response",
   "feedback.title": "Provide Feedback",
   "fileUploader.fileExtensionNotSupport": "File extension not supported",
+  "fileUploader.limitsLoadError": "Could not load upload limits.",
+  "fileUploader.limitsLoading": "Loading upload limits. Please wait.",
   "fileUploader.pasteFileLink": "Paste file link",
   "fileUploader.pasteFileLinkInputPlaceholder": "Enter URL...",
   "fileUploader.pasteFileLinkInvalid": "Invalid file link",

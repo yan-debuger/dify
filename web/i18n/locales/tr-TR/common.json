@@ -111,6 +111,8 @@
   "feedback.subtitle": "Lütfen bu yanıtla ilgili neyin yanlış gittiğini bize bildirin",
   "feedback.title": "Geri Bildirim Sağla",
   "fileUploader.fileExtensionNotSupport": "Dosya uzantısı desteklenmiyor",
+  "fileUploader.limitsLoadError": "Yükleme sınırları alınamadı.",
+  "fileUploader.limitsLoading": "Yükleme sınırları alınıyor. Lütfen bekleyin.",
   "fileUploader.pasteFileLink": "Dosya bağlantısını yapıştır",
   "fileUploader.pasteFileLinkInputPlaceholder": "URL'yi giriniz...",
   "fileUploader.pasteFileLinkInvalid": "Geçersiz dosya bağlantısı",

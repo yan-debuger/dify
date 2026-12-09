@@ -111,6 +111,8 @@
   "feedback.subtitle": "この回答で何が間違っていたのか教えてください。",
   "feedback.title": "フィードバックを提供する",
   "fileUploader.fileExtensionNotSupport": "ファイル拡張子はサポートされていません",
+  "fileUploader.limitsLoadError": "アップロード制限を取得できませんでした。",
+  "fileUploader.limitsLoading": "アップロード制限を取得しています。しばらくお待ちください。",
   "fileUploader.pasteFileLink": "ファイルリンクの貼り付け",
   "fileUploader.pasteFileLinkInputPlaceholder": "URL を入力...",
   "fileUploader.pasteFileLinkInvalid": "無効なファイルリンク",

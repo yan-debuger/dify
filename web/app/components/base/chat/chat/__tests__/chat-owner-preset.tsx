@@ -1,3 +1,4 @@
+import type { QueryClient } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import type { ChatItem } from '../../types'
 import { createInstance } from 'i18next'
@@ -21,7 +22,7 @@ export const chatItem = (overrides: Partial<ChatItem> = {}): ChatItem => ({
   ...overrides,
 })
 
-export async function renderChatOwner(ui: ReactNode) {
+export async function renderChatOwner(ui: ReactNode, queryClient?: QueryClient) {
   const i18n = createInstance()
   await i18n.init({
     lng: 'en-US',
@@ -42,7 +43,7 @@ export async function renderChatOwner(ui: ReactNode) {
       },
     },
   })
-  const { wrapper: ConsoleWrapper } = createConsoleQueryWrapper()
+  const { wrapper: ConsoleWrapper } = createConsoleQueryWrapper({ queryClient })
   const Wrapper = ({ children }: { children: ReactNode }) => (
     <ConsoleWrapper>
       <I18nextProvider i18n={i18n}>{children}</I18nextProvider>

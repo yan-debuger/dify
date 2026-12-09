@@ -111,6 +111,8 @@
   "feedback.subtitle": "Prosim, povejte nam, kaj je šlo narobe s tem odzivom.",
   "feedback.title": "Posreduj povratne informacije",
   "fileUploader.fileExtensionNotSupport": "Datotečna pripona ni podprta",
+  "fileUploader.limitsLoadError": "Omejitev nalaganja datotek ni bilo mogoče pridobiti.",
+  "fileUploader.limitsLoading": "Pridobivanje omejitev nalaganja datotek. Počakajte.",
   "fileUploader.pasteFileLink": "Prilepi povezavo do datoteke",
   "fileUploader.pasteFileLinkInputPlaceholder": "Vnesite URL ...",
   "fileUploader.pasteFileLinkInvalid": "Neveljavna povezava do datoteke",

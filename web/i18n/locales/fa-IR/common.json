@@ -111,6 +111,8 @@
   "feedback.subtitle": "لطفاً به ما بگویید که چه مشکلی در این پاسخ پیش آمده است.",
   "feedback.title": "بازخورد ارائه دهید",
   "fileUploader.fileExtensionNotSupport": "پسوند فایل پشتیبانی نمی شود",
+  "fileUploader.limitsLoadError": "محدودیت‌های بارگذاری دریافت نشد.",
+  "fileUploader.limitsLoading": "در حال دریافت محدودیت‌های بارگذاری. لطفاً صبر کنید.",
   "fileUploader.pasteFileLink": "پیوند فایل را جایگذاری کنید",
   "fileUploader.pasteFileLinkInputPlaceholder": "URL را وارد کنید...",
   "fileUploader.pasteFileLinkInvalid": "پیوند فایل نامعتبر",

@@ -111,6 +111,8 @@
   "feedback.subtitle": "ກະລຸນາບອກພວກເຮົາວ່າຜົນລັດນີ້ມີບັນຫາແນວໃດ",
   "feedback.title": "ສົ່ງຄຳຕິຊົມ",
   "fileUploader.fileExtensionNotSupport": "ບໍ່ຮອງຮັບນາມສະກຸນໄຟລ໌ນີ້",
+  "fileUploader.limitsLoadError": "ບໍ່ສາມາດໂຫຼດຂີດຈຳກັດການອັບໂຫຼດໄດ້.",
+  "fileUploader.limitsLoading": "ກຳລັງໂຫຼດຂີດຈຳກັດການອັບໂຫຼດ. ກະລຸນາລໍຖ້າ.",
   "fileUploader.pasteFileLink": "ວາງລິ້ງໄຟລ໌",
   "fileUploader.pasteFileLinkInputPlaceholder": "ປ້ອນ URL...",
   "fileUploader.pasteFileLinkInvalid": "ລິ້ງໄຟລ໌ບໍ່ຖືກຕ້ອງ",

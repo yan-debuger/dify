@@ -4,9 +4,11 @@ import type { EnableType, OnSend } from '../../types'
 import type { InputForm } from '../type'
 import type { FileUpload } from '@/app/components/base/features/types'
 import type { SpeechToTextTarget } from '@/app/components/base/voice-input/types'
+import { Button } from '@langgenius/dify-ui/button'
 import { cn } from '@langgenius/dify-ui/cn'
 import { FileDrop } from '@langgenius/dify-ui/file-drop'
 import { Infotip, InfotipContent, InfotipTrigger } from '@langgenius/dify-ui/infotip'
+import { SpinnerIcon } from '@langgenius/dify-ui/spinner'
 import { noop } from 'es-toolkit/function'
 import { decode } from 'html-entities'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
@@ -29,6 +31,8 @@ function isMicrophonePermissionDenied(error: unknown) {
   return error instanceof DOMException && error.name === 'NotAllowedError'
 }
 
+export type FileUploadConfigIssue = { status: 'loading' } | { status: 'error'; onRetry: () => void }
+
 type ChatInputAreaProps = {
   readonly?: boolean
   botName?: string
@@ -40,6 +44,7 @@ type ChatInputAreaProps = {
   featureBarDisabled?: boolean
   onFeatureBarClick?: (state: boolean) => void
   visionConfig?: FileUpload
+  fileUploadConfigIssue?: FileUploadConfigIssue
   speechToTextConfig?: EnableType
   speechToTextTarget?: SpeechToTextTarget
   onBeforeSpeechToText?: () => Promise<unknown>
@@ -75,6 +80,7 @@ const ChatInputArea = ({
   featureBarDisabled,
   onFeatureBarClick,
   visionConfig = { enabled: false },
+  fileUploadConfigIssue,
   speechToTextConfig = { enabled: true },
   speechToTextTarget,
   onBeforeSpeechToText,
@@ -94,6 +100,7 @@ const ChatInputArea = ({
   sendOnEnter = true,
 }: ChatInputAreaProps) => {
   const footerNoticeLabelId = useId()
+  const uploadHintId = useId()
   const textareaId = useId()
 
   const { t } = useTranslation(['appDebug', 'common', 'datasetCreation'])
@@ -297,6 +304,7 @@ const ChatInputArea = ({
       ref={holdSpaceRef}
       readonly={readonly}
       fileConfig={visionConfig}
+      fileUploadDescriptionId={fileUploadConfigIssue && uploadHintId}
       speechToTextConfig={speechToTextConfig}
       onShowVoiceInput={speechToTextTarget ? handleShowVoiceInput : undefined}
       onSend={handleSend}
@@ -315,7 +323,12 @@ const ChatInputArea = ({
   return (
     <>
       <FileDrop
-        disabled={disabled || !visionConfig.enabled || (!!fileLimit && fileCount >= fileLimit)}
+        disabled={
+          disabled ||
+          !!fileUploadConfigIssue ||
+          !visionConfig.enabled ||
+          (!!fileLimit && fileCount >= fileLimit)
+        }
         multiple={multipleFiles}
         maxFiles={fileLimit ? fileLimit - fileCount : undefined}
         onFilesSelect={(dropped) => dropped.forEach(handleLocalFileUpload)}
@@ -373,7 +386,7 @@ const ChatInputArea = ({
                 onKeyDown={handleKeyDown}
                 onCompositionStart={handleCompositionStart}
                 onCompositionEnd={handleCompositionEnd}
-                onPaste={disabled ? undefined : handleClipboardPasteFile}
+                onPaste={disabled || fileUploadConfigIssue ? undefined : handleClipboardPasteFile}
                 readOnly={readonly}
                 disabled={disabled}
               />
@@ -394,6 +407,38 @@ const ChatInputArea = ({
           </div>
         )}
         {isMultipleLine && <div className="px-2.25">{operation}</div>}
+        {fileUploadConfigIssue && (
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-3.25 pt-1 text-text-tertiary">
+            <div role="status" className="flex items-center gap-1.5 system-xs-regular">
+              {fileUploadConfigIssue.status === 'loading' ? (
+                <SpinnerIcon
+                  size="small"
+                  className="text-text-tertiary transition-opacity delay-300 duration-150 motion-reduce:transition-none starting:opacity-0"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="i-ri-error-warning-line size-3.5 shrink-0 text-text-warning"
+                />
+              )}
+              <span id={uploadHintId}>
+                {fileUploadConfigIssue.status === 'loading'
+                  ? t(($) => $['fileUploader.limitsLoading'], { ns: 'common' })
+                  : t(($) => $['fileUploader.limitsLoadError'], { ns: 'common' })}
+              </span>
+            </div>
+            {fileUploadConfigIssue.status === 'error' && (
+              <Button
+                size="small"
+                variant="ghost-accent"
+                disabled={disabled || readonly}
+                onClick={fileUploadConfigIssue.onRetry}
+              >
+                {t(($) => $['operation.retry'], { ns: 'common' })}
+              </Button>
+            )}
+          </div>
+        )}
         {disabled && disabledInputAction ? (
           <div className="pointer-events-auto absolute inset-0">{disabledInputAction}</div>
         ) : null}

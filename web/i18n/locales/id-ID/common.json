@@ -111,6 +111,8 @@
   "feedback.subtitle": "Tolong beri tahu kami apa yang salah dengan tanggapan ini",
   "feedback.title": "Berikan Umpan Balik",
   "fileUploader.fileExtensionNotSupport": "Ekstensi file tidak didukung",
+  "fileUploader.limitsLoadError": "Batas unggahan gagal dimuat.",
+  "fileUploader.limitsLoading": "Memuat batas unggahan. Harap tunggu.",
   "fileUploader.pasteFileLink": "Tempel tautan file",
   "fileUploader.pasteFileLinkInputPlaceholder": "Masukkan URL...",
   "fileUploader.pasteFileLinkInvalid": "Tautan file tidak valid",

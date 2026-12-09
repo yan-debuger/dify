@@ -111,6 +111,8 @@
   "feedback.subtitle": "من فضلك أخبرنا ما الخطأ في هذه الاستجابة",
   "feedback.title": "تقديم تعليق",
   "fileUploader.fileExtensionNotSupport": "امتداد الملف غير مدعوم",
+  "fileUploader.limitsLoadError": "تعذّر تحميل حدود رفع الملفات.",
+  "fileUploader.limitsLoading": "جارٍ تحميل حدود رفع الملفات، يُرجى الانتظار.",
   "fileUploader.pasteFileLink": "لصق رابط الملف",
   "fileUploader.pasteFileLinkInputPlaceholder": "أدخل URL...",
   "fileUploader.pasteFileLinkInvalid": "رابط الملف غير صالح",

@@ -111,6 +111,8 @@
   "feedback.subtitle": "Bitte sagen Sie uns, was mit dieser Antwort falsch gelaufen ist.",
   "feedback.title": "Feedback geben",
   "fileUploader.fileExtensionNotSupport": "Dateiendung nicht bedient",
+  "fileUploader.limitsLoadError": "Die Upload-Limits konnten nicht geladen werden.",
+  "fileUploader.limitsLoading": "Die Upload-Limits werden geladen. Bitte warten.",
   "fileUploader.pasteFileLink": "Dateilink einfügen",
   "fileUploader.pasteFileLinkInputPlaceholder": "URL eingeben...",
   "fileUploader.pasteFileLinkInvalid": "Ungültiger Dateilink",

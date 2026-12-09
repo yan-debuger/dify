@@ -111,6 +111,8 @@
   "feedback.subtitle": "กรุณาบอกเราว่าเกิดอะไรขึ้นผิดพลาดกับการตอบนี้",
   "feedback.title": "ให้ข้อเสนอแนะ",
   "fileUploader.fileExtensionNotSupport": "ไม่รองรับนามสกุลไฟล์",
+  "fileUploader.limitsLoadError": "โหลดข้อจำกัดการอัปโหลดไม่สำเร็จ",
+  "fileUploader.limitsLoading": "กำลังโหลดข้อจำกัดการอัปโหลด โปรดรอสักครู่",
   "fileUploader.pasteFileLink": "วางลิงค์ไฟล์",
   "fileUploader.pasteFileLinkInputPlaceholder": "ป้อน URL...",
   "fileUploader.pasteFileLinkInvalid": "ลิงก์ไฟล์ไม่ถูกต้อง",

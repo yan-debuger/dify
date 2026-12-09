@@ -111,6 +111,8 @@
   "feedback.subtitle": "Будь ласка, скажіть нам, що пішло не так із цією відповіддю",
   "feedback.title": "Надати відгук",
   "fileUploader.fileExtensionNotSupport": "Розширення файлу не підтримується",
+  "fileUploader.limitsLoadError": "Не вдалося отримати обмеження на завантаження файлів.",
+  "fileUploader.limitsLoading": "Отримуємо обмеження на завантаження файлів. Зачекайте.",
   "fileUploader.pasteFileLink": "Вставити посилання на файл",
   "fileUploader.pasteFileLinkInputPlaceholder": "Введіть URL-адресу...",
   "fileUploader.pasteFileLinkInvalid": "Неприпустиме посилання на файл",

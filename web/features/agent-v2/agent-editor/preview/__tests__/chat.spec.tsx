@@ -29,6 +29,7 @@ const api = vi.hoisted(() => ({
   suggestions: vi.fn(),
   stop: vi.fn(),
   transcribe: vi.fn(),
+  uploadLimits: vi.fn<typeof import('@/service/console').consoleClient.files.upload.get>(),
   uploadLocal: vi.fn<typeof import('@/service/console').consoleClient.files.upload.post>(),
   uploadRemote: vi.fn(),
   error: vi.fn<typeof import('@/app/notifications').toast.error>(),
@@ -70,8 +71,7 @@ vi.mock('@/service/console', async (importOriginal) => {
     ...actual,
     consoleQuery: withConsoleResponses(actual.consoleQuery, {
       'agent.byAgentId.chatMessages.get': api.history,
-      'files.upload.get': () =>
-        createFileUploadConfigFixture({ file_size_limit: 50, image_file_size_limit: 1 }),
+      'files.upload.get': api.uploadLimits,
       'remoteFiles.upload.post': api.uploadRemote,
     }),
     consoleClient: withConsoleClientResponses(actual.consoleClient, {
@@ -133,6 +133,9 @@ beforeEach(() => {
   api.suggestions.mockResolvedValue({ data: ['What comes next?'] })
   api.stop.mockResolvedValue({ result: 'success' })
   api.transcribe.mockResolvedValue({ text: 'Transcribed request' })
+  api.uploadLimits.mockResolvedValue(
+    createFileUploadConfigFixture({ file_size_limit: 50, image_file_size_limit: 1 }),
+  )
   api.uploadRemote.mockResolvedValue({
     id: 'uploaded-1',
     name: 'brief.docx',
@@ -601,7 +604,30 @@ describe('Agent attachments and notices', () => {
     expect(
       screen.queryByRole('button', { name: 'common.fileUploader.uploadFromComputer' }),
     ).not.toBeInTheDocument()
+    expect(api.uploadLimits).not.toHaveBeenCalled()
   })
+
+  it.each(['build', 'preview'] as const)(
+    'sends text in %s while upload limits are pending',
+    async (mode) => {
+      const user = userEvent.setup()
+      const limits = createDeferred<ReturnType<typeof createFileUploadConfigFixture>>()
+      api.uploadLimits.mockReturnValueOnce(limits.promise)
+      renderChat({
+        mode,
+        agentSoulConfig: { schema_version: 1, app_features: { file_upload: { enabled: true } } },
+      })
+
+      expect(await screen.findByText('common.fileUploader.limitsLoading')).toBeVisible()
+      await send(user, 'Text without attachments')
+      await waitFor(() => expect(ssePost).toHaveBeenCalledOnce())
+      expect(ssePost.mock.calls[0]?.[1].body).toMatchObject({
+        query: 'Text without attachments',
+        files: [],
+      })
+      await act(async () => limits.resolve(createFileUploadConfigFixture()))
+    },
+  )
 
   it.each(['build', 'preview'] as const)(
     'applies the system file size limits in %s',
@@ -619,7 +645,10 @@ describe('Agent attachments and notices', () => {
           },
         },
       })
-      await screen.findByRole('button', { name: 'common.fileUploader.uploadFromComputer' })
+      await screen.findByRole('button', {
+        name: 'common.fileUploader.uploadFromComputer',
+        expanded: false,
+      })
       const mib = 1024 * 1024
       const pdf = new File([new ArrayBuffer(Math.round(28.62 * mib))], 'report.pdf', {
         type: 'application/pdf',
@@ -651,7 +680,10 @@ describe('Agent attachments and notices', () => {
       },
     })
     await user.click(
-      await screen.findByRole('button', { name: 'common.fileUploader.uploadFromComputer' }),
+      await screen.findByRole('button', {
+        name: 'common.fileUploader.uploadFromComputer',
+        expanded: false,
+      }),
     )
     await user.type(
       screen.getByPlaceholderText('common.fileUploader.pasteFileLinkInputPlaceholder'),

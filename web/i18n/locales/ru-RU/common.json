@@ -111,6 +111,8 @@
   "feedback.subtitle": "Пожалуйста, сообщите нам, что пошло не так с этим ответом",
   "feedback.title": "Оставить отзыв",
   "fileUploader.fileExtensionNotSupport": "Расширение файла не поддерживается",
+  "fileUploader.limitsLoadError": "Не удалось загрузить ограничения на загрузку файлов.",
+  "fileUploader.limitsLoading": "Получаем ограничения на загрузку файлов. Подождите немного.",
   "fileUploader.pasteFileLink": "Вставить ссылку на файл",
   "fileUploader.pasteFileLinkInputPlaceholder": "Введите URL...",
   "fileUploader.pasteFileLinkInvalid": "Неверная ссылка на файл",

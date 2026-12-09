@@ -111,6 +111,8 @@
   "feedback.subtitle": "Xin vui lòng cho chúng tôi biết điều gì đã sai với phản hồi này",
   "feedback.title": "Cung cấp phản hồi",
   "fileUploader.fileExtensionNotSupport": "Phần mở rộng tệp không được hỗ trợ",
+  "fileUploader.limitsLoadError": "Không thể tải giới hạn tải tệp lên.",
+  "fileUploader.limitsLoading": "Đang lấy giới hạn tải tệp lên. Vui lòng chờ.",
   "fileUploader.pasteFileLink": "Dán liên kết tệp",
   "fileUploader.pasteFileLinkInputPlaceholder": "Nhập URL...",
   "fileUploader.pasteFileLinkInvalid": "Liên kết tệp không hợp lệ",

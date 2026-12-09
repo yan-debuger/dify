@@ -111,6 +111,8 @@
   "feedback.subtitle": "请告诉我们这次回应出错的原因。",
   "feedback.title": "提供反馈",
   "fileUploader.fileExtensionNotSupport": "文件类型不支持",
+  "fileUploader.limitsLoadError": "无法读取上传限制。",
+  "fileUploader.limitsLoading": "正在读取上传限制，请稍候。",
   "fileUploader.pasteFileLink": "粘贴文件链接",
   "fileUploader.pasteFileLinkInputPlaceholder": "输入文件链接",
   "fileUploader.pasteFileLinkInvalid": "文件链接无效",

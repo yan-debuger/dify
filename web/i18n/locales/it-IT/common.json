@@ -111,6 +111,8 @@
   "feedback.subtitle": "Per favore, dicci cosa è andato storto con questa risposta.",
   "feedback.title": "Fornire feedback",
   "fileUploader.fileExtensionNotSupport": "Estensione del file non supportata",
+  "fileUploader.limitsLoadError": "Impossibile caricare i limiti di caricamento dei file.",
+  "fileUploader.limitsLoading": "Recupero dei limiti di caricamento dei file. Attendi un momento.",
   "fileUploader.pasteFileLink": "Incolla il collegamento del file",
   "fileUploader.pasteFileLinkInputPlaceholder": "Inserisci l'URL...",
   "fileUploader.pasteFileLinkInvalid": "Collegamento file non valido",

@@ -12,6 +12,7 @@ import FileUploaderInChatInput from '@/app/components/base/file-uploader/file-up
 type OperationProps = {
   readonly?: boolean
   fileConfig?: FileUpload
+  fileUploadDescriptionId?: string
   speechToTextConfig?: EnableType
   onShowVoiceInput?: () => void
   onSend: () => void
@@ -26,6 +27,7 @@ const Operation = ({
   readonly,
   ref,
   fileConfig,
+  fileUploadDescriptionId,
   speechToTextConfig,
   onShowVoiceInput,
   onSend,
@@ -43,7 +45,11 @@ const Operation = ({
       <div className="flex items-center ps-1" ref={ref}>
         <div className="flex items-center gap-1">
           {fileConfig?.enabled && (
-            <FileUploaderInChatInput readonly={actionsDisabled} fileConfig={fileConfig} />
+            <FileUploaderInChatInput
+              readonly={actionsDisabled}
+              fileConfig={fileConfig}
+              unavailableDescriptionId={fileUploadDescriptionId}
+            />
           )}
           {speechToTextConfig?.enabled && onShowVoiceInput && (
             <IconButton

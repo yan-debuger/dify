@@ -111,6 +111,8 @@
   "feedback.subtitle": "Te rog să ne spui ce a mers prost cu acest răspuns",
   "feedback.title": "Oferiți feedback",
   "fileUploader.fileExtensionNotSupport": "Extensia de fișier nu este acceptată",
+  "fileUploader.limitsLoadError": "Limitele de încărcare nu au putut fi preluate.",
+  "fileUploader.limitsLoading": "Se preiau limitele de încărcare. Te rugăm să aștepți.",
   "fileUploader.pasteFileLink": "Lipiți linkul fișierului",
   "fileUploader.pasteFileLinkInputPlaceholder": "Introduceți adresa URL...",
   "fileUploader.pasteFileLinkInvalid": "Link fișier nevalid",

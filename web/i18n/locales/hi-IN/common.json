@@ -111,6 +111,8 @@
   "feedback.subtitle": "कृपया हमें बताएं कि इस प्रतिक्रिया में क्या गलत हुआ",
   "feedback.title": "प्रतिक्रिया प्रदान करें",
   "fileUploader.fileExtensionNotSupport": "फ़ाइल एक्सटेंशन समर्थित नहीं है",
+  "fileUploader.limitsLoadError": "फ़ाइल अपलोड की सीमाएँ लोड नहीं हो सकीं।",
+  "fileUploader.limitsLoading": "फ़ाइल अपलोड की सीमाएँ लोड हो रही हैं। कृपया प्रतीक्षा करें।",
   "fileUploader.pasteFileLink": "फ़ाइल लिंक पेस्ट करें",
   "fileUploader.pasteFileLinkInputPlaceholder": "URL दर्ज करें...",
   "fileUploader.pasteFileLinkInvalid": "अमान्य फ़ाइल लिंक",

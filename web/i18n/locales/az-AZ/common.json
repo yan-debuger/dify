@@ -111,6 +111,8 @@
   "feedback.subtitle": "Bu cavabda nəyin səhv olduğunu bizə deyin",
   "feedback.title": "Rəy",
   "fileUploader.fileExtensionNotSupport": "Fayl uzantısı dəstəklənmir",
+  "fileUploader.limitsLoadError": "Fayl yükləmə limitlərini əldə etmək mümkün olmadı.",
+  "fileUploader.limitsLoading": "Fayl yükləmə limitləri yüklənir. Zəhmət olmasa, gözləyin.",
   "fileUploader.pasteFileLink": "Fayl keçidini yapışdır",
   "fileUploader.pasteFileLinkInputPlaceholder": "URL daxil et...",
   "fileUploader.pasteFileLinkInvalid": "Etibarsız fayl keçidi",
