@@ -8,7 +8,6 @@ import { Button } from '@langgenius/dify-ui/button'
 import { cn } from '@langgenius/dify-ui/cn'
 import { FileDrop } from '@langgenius/dify-ui/file-drop'
 import { Infotip, InfotipContent, InfotipTrigger } from '@langgenius/dify-ui/infotip'
-import { SpinnerIcon } from '@langgenius/dify-ui/spinner'
 import { noop } from 'es-toolkit/function'
 import { decode } from 'html-entities'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
@@ -410,17 +409,16 @@ const ChatInputArea = ({
         {fileUploadConfigIssue && (
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-3.25 pt-1 text-text-tertiary">
             <div role="status" className="flex items-center gap-1.5 system-xs-regular">
-              {fileUploadConfigIssue.status === 'loading' ? (
-                <SpinnerIcon
-                  size="small"
-                  className="text-text-tertiary transition-opacity delay-300 duration-150 motion-reduce:transition-none starting:opacity-0"
-                />
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="i-ri-error-warning-line size-3.5 shrink-0 text-text-warning"
-                />
-              )}
+              <span
+                key={fileUploadConfigIssue.status}
+                aria-hidden="true"
+                className={cn(
+                  'shrink-0',
+                  fileUploadConfigIssue.status === 'loading'
+                    ? 'mx-0.5 size-2.75 rotate-45 rounded-full border-[1.5px] border-current/24 border-t-current transition-opacity delay-300 duration-150 motion-safe:animate-spin motion-reduce:transition-none starting:opacity-0'
+                    : 'i-ri-error-warning-line size-3.5 text-text-warning',
+                )}
+              />
               <span id={uploadHintId}>
                 {fileUploadConfigIssue.status === 'loading'
                   ? t(($) => $['fileUploader.limitsLoading'], { ns: 'common' })
